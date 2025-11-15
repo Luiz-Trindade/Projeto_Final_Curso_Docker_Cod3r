@@ -81,7 +81,6 @@ coverage/
 *.db
 *.sqlite
 *.sqlite3
-*.sql
 *.db-journal
 
 # Postgres data directory
