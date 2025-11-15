@@ -1,0 +1,39 @@
+# Ignore node_modules and other dependencies
+node_modules
+bower_components
+
+# Ignore logs and temporary files
+*.log
+*.tmp
+*.out
+*.pid
+*.swp
+
+# Ignore build directories
+dist
+build
+target
+
+# Ignore environment files
+.env
+.env.local
+.env.*.local
+
+# Ignore Docker-related files
+Dockerfile
+docker-compose.yml
+docker-compose.override.yml
+
+# Ignore IDE and editor files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Ignore OS-generated files
+.DS_Store
+Thumbs.db
+
+# Ignore Git-related files
+.git
+.gitignore

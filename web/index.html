@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Vue + Vuetify: Formulário POST</title>
+
+        <!-- CSS do Vuetify -->
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/vuetify@3.10.11/dist/vuetify.min.css"
+        />
+        <!-- Ícones MDI -->
+        <link
+            rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/@mdi/font@latest/css/materialdesignicons.min.css"
+        />
+        <!-- Fonte Roboto -->
+        <link
+            rel="stylesheet"
+            href="https://fonts.bunny.net/css?family=roboto:400,500,700"
+        />
+
+        <!-- Configuração de Importmap para Módulos ES -->
+        <script type="importmap">
+            {
+                "imports": {
+                    "vue": "https://cdn.jsdelivr.net/npm/vue@latest/dist/vue.esm-browser.js",
+                    "vuetify": "https://cdn.jsdelivr.net/npm/vuetify@3.10.11/dist/vuetify.esm.js"
+                }
+            }
+        </script>
+    </head>
+
+    <body>
+        <div id="app">
+            <v-app>
+                <v-main>
+                    <v-container class="pa-4 pa-sm-6">
+                        <h1 class="text-h4 mb-6">
+                            <v-icon
+                                icon="mdi-email-send-outline"
+                                class="mr-2"
+                            ></v-icon>
+                            Configuração de Email
+                        </h1>
+
+                        <!-- O FORM nativo encapsula os componentes Vuetify -->
+                        <form action="http://localhost/api" method="POST">
+                            <!-- Campo Assunto -->
+                            <v-text-field
+                                v-model="assunto"
+                                label="Assunto do Email"
+                                name="assunto"
+                                variant="outlined"
+                                required
+                                prepend-inner-icon="mdi-format-title"
+                                class="mb-4"
+                            >
+                            </v-text-field>
+
+                            <!-- Campo Mensagem (Usando v-textarea) -->
+                            <v-textarea
+                                v-model="mensagem"
+                                label="Conteúdo da Mensagem"
+                                name="mensagem"
+                                variant="outlined"
+                                required
+                                prepend-inner-icon="mdi-comment-text-outline"
+                                rows="5"
+                                class="mb-6"
+                            >
+                            </v-textarea>
+
+                            <!-- Botão de Submissão nativo -->
+                            <v-btn
+                                color="primary"
+                                variant="elevated"
+                                type="submit"
+                                size="large"
+                                block
+                                append-icon="mdi-send"
+                            >
+                                Enviar Email (POST para localhost:8080)
+                            </v-btn>
+                        </form>
+
+                        <!-- Exibição de Dados (Apenas para debug local) -->
+                        <v-card class="mt-8 pa-4 bg-blue-grey-lighten-5" flat>
+                            <v-card-title class="text-subtitle-1"
+                                >Estado Atual do Vue:</v-card-title
+                            >
+                            <v-card-text>
+                                <strong>Assunto (v-model):</strong> {{ assunto
+                                || 'Nenhum' }}<br />
+                                <strong>Mensagem (v-model):</strong> {{
+                                mensagem.substring(0, 50) + (mensagem.length >
+                                50 ? '...' : '') || 'Nenhuma' }}
+                            </v-card-text>
+                        </v-card>
+                    </v-container>
+                </v-main>
+            </v-app>
+        </div>
+
+        <script type="module">
+            import { createApp } from "vue";
+            import { createVuetify } from "vuetify";
+
+            // Configuração do Vuetify
+            const vuetify = createVuetify();
+
+            // Cria a Aplicação Vue
+            const app = createApp({
+                data() {
+                    return {
+                        assunto: "",
+                        mensagem: "",
+                    };
+                },
+                // O método 'enviarEmail' foi removido, pois o formulário nativo faz o trabalho
+            });
+
+            // Usa o Vuetify e Monta
+            app.use(vuetify).mount("#app");
+        </script>
+    </body>
+</html>
